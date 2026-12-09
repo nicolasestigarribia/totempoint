@@ -515,7 +515,11 @@ export function MenuOnline({ menu, canal }: { menu: OnlineMenu; canal: CanalMenu
                       </div>
                     )}
                     <section id={b.id} className="scroll-mt-40 pb-2">
-                      <TituloSeccion nombre={b.nombre} accent={accent} ondas={menu.patron === "ondas"} />
+                      <TituloSeccion
+                        nombre={b.nombre}
+                        accent={accent}
+                        ondas={menu.patron === "ondas"}
+                      />
                       {/* La misma bajada en varias categorías seguidas (las de miga)
                         se lee una vez: repetida cinco veces era un muro de texto. */}
                       {b.tipo === "categoria" &&

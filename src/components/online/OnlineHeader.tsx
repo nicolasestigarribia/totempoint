@@ -58,7 +58,11 @@ export function OnlineHeader({
             aria-label="Ir al inicio"
             className="shrink-0 rounded-full transition active:scale-95"
           >
-            <img src={logoUrl} alt="" className="h-10 w-10 rounded-full bg-background object-cover" />
+            <img
+              src={logoUrl}
+              alt=""
+              className="h-10 w-10 rounded-full bg-background object-cover"
+            />
           </Link>
         )}
         <div className={`min-w-0 ${ondas ? "rounded-xl bg-background px-2.5 py-1" : ""}`}>

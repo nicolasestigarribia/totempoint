@@ -61,7 +61,11 @@ export function MesaHeader({
               aria-label="Ir al inicio"
               className="shrink-0 rounded-full transition active:scale-95"
             >
-              <img src={logoUrl} alt="" className="h-10 w-10 rounded-full bg-background object-cover" />
+              <img
+                src={logoUrl}
+                alt=""
+                className="h-10 w-10 rounded-full bg-background object-cover"
+              />
             </button>
           ) : (
             <img
