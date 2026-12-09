@@ -80,7 +80,11 @@ export function PortadaCelular({
       {conFoto ? (
         /* En una compu (alguien que abrió el link en la PC) queda dividida
            como la plantilla del tótem: la foto a un lado y el panel al otro. */
-        <div className="relative h-[40svh] min-h-56 shrink-0 overflow-hidden lg:h-auto lg:min-h-svh lg:flex-1">
+        <div
+          className={`relative h-[40svh] min-h-56 shrink-0 overflow-hidden lg:h-auto lg:min-h-svh lg:flex-1 ${
+            ondas ? "foto-ola" : ""
+          }`}
+        >
           <img
             src={datos.heroImageUrl!}
             alt=""
