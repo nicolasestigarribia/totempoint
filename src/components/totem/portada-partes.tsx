@@ -88,11 +88,14 @@ export function Logo({
 
 export function Title({ data, className = "" }: { data: PortadaDatos; className?: string }) {
   const accent = acentoDe(data) ?? FALLBACK_ACCENT;
+  // Un acento cortito es el final de la misma palabra ("COFF" + "IT" =
+  // COFFIT): va pegado en el mismo renglón, no abajo.
+  const pegado = !!data.title && (data.titleAccent?.trim().length ?? 0) <= 3;
   return (
     <h1 className={`font-display leading-[0.85] ${className}`}>
-      <span className="block">{data.title}</span>
+      <span className={pegado ? "" : "block"}>{data.title}</span>
       {data.titleAccent && (
-        <span className="block" style={{ color: accent }}>
+        <span className={pegado ? "" : "block"} style={{ color: accent }}>
           {data.titleAccent}
         </span>
       )}
