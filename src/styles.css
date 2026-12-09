@@ -632,7 +632,7 @@ input[type="number"] {
    ola en vez de una línea recta, y por el corte se ven las tiras. Es una
    máscara (no una ola pintada encima) para que debajo se vea lo que haya. Las
    olas tienen ancho fijo y se repiten, así no se estiran en pantallas anchas.
-   En una compu la foto va al costado y no lleva ola. */
+   En una compu la foto va al costado y la ola baja por su borde derecho. */
 .foto-ola {
   --ola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C 20 2 40 2 80 12 S 140 22 160 12 V0 H0 Z' fill='%23000'/%3E%3C/svg%3E");
   -webkit-mask-image: linear-gradient(#000, #000), var(--ola);
@@ -646,8 +646,13 @@ input[type="number"] {
 }
 @media (min-width: 1024px) {
   .foto-ola {
-    -webkit-mask-image: none;
-    mask-image: none;
+    --ola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 160' preserveAspectRatio='none'%3E%3Cpath d='M12 0 C 2 20 2 40 12 80 S 22 140 12 160 H0 V0 Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size: calc(100% - 23px) 100%, 24px 160px;
+    mask-size: calc(100% - 23px) 100%, 24px 160px;
+    -webkit-mask-position: left, top right;
+    mask-position: left, top right;
+    -webkit-mask-repeat: no-repeat, repeat-y;
+    mask-repeat: no-repeat, repeat-y;
   }
 }
 

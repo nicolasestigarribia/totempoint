@@ -36,7 +36,7 @@ export function OnlineHeader({
   useFaviconMarca(logoUrl);
   const ondas = patron === "ondas";
   return (
-    <header className="sticky top-0 z-30 overflow-hidden border-b border-border bg-background">
+    <header className="sticky top-0 z-30 border-b border-border bg-background">
       {ondas && <Tiras fondo="var(--background)" separacion={16} grosor={7} />}
       <div className="relative mx-auto flex h-16 w-full max-w-2xl items-center gap-3 px-4">
         {volver && (

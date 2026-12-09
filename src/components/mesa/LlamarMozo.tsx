@@ -46,7 +46,7 @@ export function LlamarMozo({ token, accent }: { token: string; accent: string })
         onClick={() => setAbierto((v) => !v)}
         aria-expanded={abierto}
         aria-label="Llamar al mozo"
-        className="flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-bold"
+        className="flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-sm font-bold"
       >
         <Bell className="h-4 w-4" style={{ color: accent }} />
         <span className="hidden min-[380px]:inline">Mozo</span>
