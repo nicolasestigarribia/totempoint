@@ -86,6 +86,8 @@ export interface MyTotemSettings {
   fontTheme: "impacto" | "elegante" | "moderno" | "redondeado" | "sobrio" | "geometrica";
   /** Qué tan redondeadas van las cajas. */
   corners: "redondeado" | "suave" | "recto";
+  /** Detalle de marca en la portada y el menú del celular. */
+  patron: "ninguno" | "ondas";
   heroImageUrl: string;
   eyebrow: string;
   title: string;
@@ -114,6 +116,7 @@ export const getMyTotemSettings = createServerFn({ method: "GET" })
       theme: s?.theme ?? "oscuro",
       fontTheme: s?.fontTheme ?? "impacto",
       corners: s?.corners ?? "redondeado",
+      patron: s?.patron ?? "ninguno",
       heroImageUrl: s?.heroImageUrl ?? "",
       eyebrow: s?.eyebrow ?? "",
       title: s?.title ?? "",
@@ -136,6 +139,7 @@ export const updateMyTotemSettings = createServerFn({ method: "POST" })
         .enum(["impacto", "elegante", "moderno", "redondeado", "sobrio", "geometrica"])
         .default("impacto"),
       corners: z.enum(["redondeado", "suave", "recto"]).default("redondeado"),
+      patron: z.enum(["ninguno", "ondas"]).default("ninguno"),
       heroImageUrl: z.string().trim().max(500),
       eyebrow: z.string().trim().max(60),
       title: z.string().trim().max(60),
@@ -164,6 +168,7 @@ export const updateMyTotemSettings = createServerFn({ method: "POST" })
       theme: data.theme,
       fontTheme: data.fontTheme,
       corners: data.corners,
+      patron: data.patron,
       heroImageUrl: data.heroImageUrl || null,
       eyebrow: data.eyebrow || null,
       title: data.title || null,

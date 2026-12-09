@@ -68,11 +68,21 @@ const ESQUINAS: { value: MyTotemSettings["corners"]; label: string; hint: string
   { value: "recto", label: "Rectas", hint: "Sin curvas, look técnico" },
 ];
 
+const PATRONES: { value: MyTotemSettings["patron"]; label: string; hint: string }[] = [
+  { value: "ninguno", label: "Ninguno", hint: "La portada y el menú sin adornos" },
+  {
+    value: "ondas",
+    label: "Tiras onduladas",
+    hint: "Tiras del color de la marca detrás de la portada, en la barra del menú y bajo cada categoría",
+  },
+];
+
 const EMPTY: MyTotemSettings = {
   template: "clasico",
   theme: "oscuro",
   fontTheme: "impacto",
   corners: "redondeado",
+  patron: "ninguno",
   heroImageUrl: "",
   eyebrow: "",
   title: "",
@@ -148,6 +158,7 @@ export function PortadaSection({
     theme: form.theme,
     fontTheme: form.fontTheme,
     corners: form.corners,
+    patron: form.patron,
     badge1: form.badge1 || null,
     badge2: form.badge2 || null,
     accentColor: form.accentColor || null,
@@ -275,6 +286,29 @@ export function PortadaSection({
             </Select>
             <p className="text-xs text-muted-foreground">
               {ESQUINAS.find((e) => e.value === form.corners)?.hint}.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Detalle de marca</Label>
+            <Select
+              value={form.patron}
+              onValueChange={(v) => set("patron", v as MyTotemSettings["patron"])}
+            >
+              <SelectTrigger className="h-11">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {PATRONES.map((p) => (
+                  <SelectItem key={p.value} value={p.value}>
+                    {p.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              {PATRONES.find((p) => p.value === form.patron)?.hint}. Se ve en el celular: pedido
+              online y mesa.
             </p>
           </div>
 

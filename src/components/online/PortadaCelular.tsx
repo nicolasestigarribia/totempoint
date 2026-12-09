@@ -10,6 +10,7 @@ import {
   estiloBoton,
 } from "@/components/totem/portada-partes";
 import { useFaviconMarca } from "@/lib/marca";
+import { Tiras } from "@/components/marca/Tiras";
 
 /** La pastilla sobre la foto: "Abierto · hasta las 20:00". */
 export interface EstadoPortada {
@@ -46,6 +47,9 @@ export function PortadaCelular({
   useFaviconMarca(datos.logoUrl);
   const accent = acentoDe(datos);
   const conFoto = !!datos.heroImageUrl;
+  // Con las tiras de la marca, todo lo que no es foto es tiras y el texto va
+  // en una tarjeta encima, como la banda del vaso de COFFIT.
+  const ondas = datos.patron === "ondas";
   // Sin título cargado, el título grande es el nombre de la empresa. También
   // lo es partido en dos colores ("La Musa" + "Pizzería"): no se repite al
   // lado del logo.
@@ -72,6 +76,7 @@ export function PortadaCelular({
         conFoto ? "lg:flex-row" : ""
       }`}
     >
+      {ondas && <Tiras color={accent ?? "var(--primary)"} fondo="var(--background)" />}
       {conFoto ? (
         /* En una compu (alguien que abrió el link en la PC) queda dividida
            como la plantilla del tótem: la foto a un lado y el panel al otro. */
@@ -81,7 +86,9 @@ export function PortadaCelular({
             alt=""
             className="respira absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-background" />
+          {!ondas && (
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-background" />
+          )}
           {pastilla}
         </div>
       ) : (
@@ -92,21 +99,31 @@ export function PortadaCelular({
           className="absolute inset-0 overflow-hidden"
           style={{ "--portada-acento": accent } as React.CSSProperties}
         >
-          <div className="portada-grilla" />
-          <div className="portada-luz -left-24 -top-24 h-80 w-80" />
-          <div className="portada-luz portada-luz-2 -right-20 top-1/3 h-72 w-72" />
+          {!ondas && (
+            <>
+              <div className="portada-grilla" />
+              <div className="portada-luz -left-24 -top-24 h-80 w-80" />
+              <div className="portada-luz portada-luz-2 -right-20 top-1/3 h-72 w-72" />
+            </>
+          )}
           {pastilla}
         </div>
       )}
 
-      <TotemMotas accent={accent} />
+      {!ondas && <TotemMotas accent={accent} />}
 
       <div
-        className={`relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-5 pb-6 ${
-          conFoto
-            ? "-mt-16 lg:mt-0 lg:max-w-xl lg:justify-center lg:px-14 lg:py-10"
-            : "pt-[22svh] lg:max-w-2xl lg:justify-center lg:pt-10"
-        }`}
+        className={
+          ondas
+            ? `relative z-10 mx-auto mb-5 flex w-[calc(100%-1.5rem)] max-w-md flex-col gap-5 rounded-3xl bg-background p-5 shadow-xl lg:my-auto lg:max-w-lg lg:p-10 ${
+                conFoto ? "-mt-10 lg:mx-14" : "mt-[16svh]"
+              }`
+            : `relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-5 pb-6 ${
+                conFoto
+                  ? "-mt-16 lg:mt-0 lg:max-w-xl lg:justify-center lg:px-14 lg:py-10"
+                  : "pt-[22svh] lg:max-w-2xl lg:justify-center lg:pt-10"
+              }`
+        }
       >
         <Logo data={datos} conNombre={!tituloEsNombre} />
         {/* El tamaño sigue al ancho: con la letra geométrica, "Empanadas" a 60px
@@ -128,15 +145,25 @@ export function PortadaCelular({
           {onPedir ? (
             <button
               type="button"
-              className={claseBoton("lg", false)}
+              className={`${claseBoton("lg", false)} relative overflow-hidden`}
               style={estiloBoton(datos)}
               onClick={onPedir}
             >
-              <ContenidoBoton data={datos} size="lg" cargando={false} />
+              <RayasBoton ondas={ondas} />
+              <span className="relative flex w-full items-center justify-between gap-4">
+                <ContenidoBoton data={datos} size="lg" cargando={false} />
+              </span>
             </button>
           ) : (
-            <div className={claseBoton("lg", false)} style={estiloBoton(datos)} aria-hidden>
-              <ContenidoBoton data={datos} size="lg" cargando={false} />
+            <div
+              className={`${claseBoton("lg", false)} relative overflow-hidden`}
+              style={estiloBoton(datos)}
+              aria-hidden
+            >
+              <RayasBoton ondas={ondas} />
+              <span className="relative flex w-full items-center justify-between gap-4">
+                <ContenidoBoton data={datos} size="lg" cargando={false} />
+              </span>
             </div>
           )}
           {onSoloVer && (
@@ -152,4 +179,10 @@ export function PortadaCelular({
       </div>
     </div>
   );
+}
+
+/** Con las tiras de la marca, el botón lleva las mismas tiras en blanco, apenas visibles. */
+function RayasBoton({ ondas }: { ondas: boolean }) {
+  if (!ondas) return null;
+  return <Tiras color="#fff" opacidad={0.18} separacion={12} grosor={5} />;
 }

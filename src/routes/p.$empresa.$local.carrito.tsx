@@ -366,6 +366,7 @@ function CarritoOnlinePage() {
           name={menu.name}
           sucursal={menu.locationName}
           logoUrl={menu.logoUrl}
+          patron={menu.patron}
         />
         <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-4 text-center">
           <Loader2 className="h-10 w-10 animate-spin" style={{ color: accent }} />
@@ -402,6 +403,7 @@ function CarritoOnlinePage() {
           name={menu.name}
           sucursal={menu.locationName}
           logoUrl={menu.logoUrl}
+          patron={menu.patron}
           volver="Volver al menú"
         />
       </div>
@@ -417,6 +419,7 @@ function CarritoOnlinePage() {
           name={menu.name}
           sucursal={menu.locationName}
           logoUrl={menu.logoUrl}
+          patron={menu.patron}
           volver="Volver al menú"
         />
         <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-4 text-center">
@@ -471,6 +474,7 @@ function CarritoOnlinePage() {
         name={menu.name}
         sucursal={menu.locationName}
         logoUrl={menu.logoUrl}
+        patron={menu.patron}
         volver="Volver al menú"
       />
 

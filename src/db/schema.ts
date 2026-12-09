@@ -381,6 +381,12 @@ export const totemSettings = mysqlTable(
       .default("impacto"),
     /** Qué tan redondeadas van las esquinas. Cambia bastante el carácter. */
     corners: mysqlEnum("corners", ["redondeado", "suave", "recto"]).notNull().default("redondeado"),
+    /**
+     * Un detalle gráfico de la marca en la portada y el menú del celular, pintado
+     * con su color: "ondas" son las tiras onduladas (las del vaso de COFFIT).
+     * Apagado por defecto, así ninguna empresa cambia sola.
+     */
+    patron: mysqlEnum("patron", ["ninguno", "ondas"]).notNull().default("ninguno"),
     heroImageUrl: varchar("hero_image_url", { length: 500 }),
     eyebrow: varchar("eyebrow", { length: 60 }),
     title: varchar("title", { length: 60 }),

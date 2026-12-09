@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useFaviconMarca } from "@/lib/marca";
+import { Tiras, type Patron } from "@/components/marca/Tiras";
 
 /**
  * La barra de arriba del pedido online: la marca del comercio y, fuera del
@@ -16,6 +17,7 @@ export function OnlineHeader({
   volver,
   minimoLabel,
   onCambiarSucursal,
+  patron = "ninguno",
 }: {
   empresa: string;
   local: string;
@@ -28,17 +30,21 @@ export function OnlineHeader({
   minimoLabel?: string;
   /** Con varias sucursales, el nombre de la sucursal abre la hoja para elegir otra. */
   onCambiarSucursal?: () => void;
+  /** Con "ondas", la barra es de tiras del color de la marca y la marca va en una pastilla. */
+  patron?: Patron;
 }) {
   useFaviconMarca(logoUrl);
+  const ondas = patron === "ondas";
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-2xl items-center gap-3 px-4">
+    <header className="sticky top-0 z-30 overflow-hidden border-b border-border bg-background">
+      {ondas && <Tiras fondo="var(--background)" separacion={16} grosor={7} />}
+      <div className="relative mx-auto flex h-16 w-full max-w-2xl items-center gap-3 px-4">
         {volver && (
           <Link
             to="/p/$empresa/$local"
             params={{ empresa, local }}
             aria-label={volver}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
@@ -52,10 +58,10 @@ export function OnlineHeader({
             aria-label="Ir al inicio"
             className="shrink-0 rounded-full transition active:scale-95"
           >
-            <img src={logoUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
+            <img src={logoUrl} alt="" className="h-10 w-10 rounded-full bg-background object-cover" />
           </Link>
         )}
-        <div className="min-w-0">
+        <div className={`min-w-0 ${ondas ? "rounded-xl bg-background px-2.5 py-1" : ""}`}>
           <p className="truncate font-display text-xl leading-tight">{name}</p>
           {onCambiarSucursal ? (
             <button
@@ -70,7 +76,7 @@ export function OnlineHeader({
           )}
         </div>
         {minimoLabel && (
-          <span className="ml-auto shrink-0 rounded-full border border-border px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <span className="ml-auto shrink-0 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
             {minimoLabel}
           </span>
         )}

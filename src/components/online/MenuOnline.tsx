@@ -24,6 +24,7 @@ import {
   seccionDelHash,
 } from "@/lib/menu-online";
 import { OnlineHeader } from "@/components/online/OnlineHeader";
+import { OlaTitulo } from "@/components/marca/Tiras";
 import { HojaSucursales } from "@/components/online/HojaSucursales";
 import { MesaHeader } from "@/components/mesa/MesaHeader";
 import { useHorario } from "@/components/online/useHorario";
@@ -342,6 +343,7 @@ export function MenuOnline({ menu, canal }: { menu: OnlineMenu; canal: CanalMenu
               name={menu.name}
               sucursal={menu.locationName}
               logoUrl={menu.logoUrl}
+              patron={menu.patron}
               minimoLabel={minimo > 0 ? `Mínimo ${formatPrice(minimo)}` : undefined}
               onCambiarSucursal={
                 menu.sucursalesOnline > 1 ? () => setCambiandoSucursal(true) : undefined
@@ -353,6 +355,7 @@ export function MenuOnline({ menu, canal }: { menu: OnlineMenu; canal: CanalMenu
               name={menu.name}
               sucursal={menu.locationName}
               logoUrl={menu.logoUrl}
+              patron={menu.patron}
               mesa={canal.numero}
               lugar={canal.lugar}
               accent={accent}
@@ -512,7 +515,7 @@ export function MenuOnline({ menu, canal }: { menu: OnlineMenu; canal: CanalMenu
                       </div>
                     )}
                     <section id={b.id} className="scroll-mt-40 pb-2">
-                      <TituloSeccion nombre={b.nombre} accent={accent} />
+                      <TituloSeccion nombre={b.nombre} accent={accent} ondas={menu.patron === "ondas"} />
                       {/* La misma bajada en varias categorías seguidas (las de miga)
                         se lee una vez: repetida cinco veces era un muro de texto. */}
                       {b.tipo === "categoria" &&
@@ -594,13 +597,28 @@ export function MenuOnline({ menu, canal }: { menu: OnlineMenu; canal: CanalMenu
   );
 }
 
-/** El título de una sección, con una raya del color de la marca que se estira al llegar. */
-function TituloSeccion({ nombre, accent }: { nombre: string; accent: string }) {
+/**
+ * El título de una sección, con una raya del color de la marca que se estira al
+ * llegar; con las tiras de la marca, la raya es una ola.
+ */
+function TituloSeccion({
+  nombre,
+  accent,
+  ondas,
+}: {
+  nombre: string;
+  accent: string;
+  ondas: boolean;
+}) {
   const [revelar, visible] = useRevelar<HTMLDivElement>();
   return (
     <div ref={revelar} className={`revela titulo-seccion ${visible ? "visible" : ""}`}>
       <h2 className="font-display text-4xl leading-none">{nombre}</h2>
-      <span className="mt-2 block h-1 w-14 rounded-full" style={{ background: accent }} />
+      {ondas ? (
+        <OlaTitulo color={accent} className="mt-2" />
+      ) : (
+        <span className="mt-2 block h-1 w-14 rounded-full" style={{ background: accent }} />
+      )}
     </div>
   );
 }

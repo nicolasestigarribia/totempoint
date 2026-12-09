@@ -67,6 +67,7 @@ import {
   mismoItem,
 } from "@/lib/stock/control";
 import { formatearNumeroPedido } from "@/lib/order-number";
+import type { Patron } from "@/components/marca/Tiras";
 
 /**
  * El access token de la empresa, o null si no tiene el cobro andando.
@@ -301,6 +302,8 @@ export interface TotemHome {
   theme: TotemThemeName;
   fontTheme: TotemFontName;
   corners: TotemCornersName;
+  /** El detalle de marca del celular (las tiras onduladas). */
+  patron: Patron;
   badge1: string | null;
   badge2: string | null;
   accentColor: string | null;
@@ -324,6 +327,7 @@ export type PortadaDatos = Pick<
   | "ctaLabel"
   | "badge1"
   | "badge2"
+  | "patron"
 >;
 
 function portadaDe(
@@ -343,6 +347,7 @@ function portadaDe(
     ctaLabel: s?.ctaLabel?.trim() || "Empezar pedido",
     badge1: s?.badge1 ?? null,
     badge2: s?.badge2 ?? null,
+    patron: s?.patron ?? "ninguno",
   };
 }
 
@@ -462,6 +467,8 @@ export interface TotemMenu {
   theme: TotemThemeName;
   fontTheme: TotemFontName;
   corners: TotemCornersName;
+  /** El detalle de marca del celular (las tiras onduladas). */
+  patron: Patron;
   categories: TotemCategory[];
   products: TotemProduct[];
   combos: TotemCombo[];
@@ -678,6 +685,7 @@ async function armarMenu(companyId: number, locationId: number): Promise<TotemMe
       theme: totemSettings.theme,
       fontTheme: totemSettings.fontTheme,
       corners: totemSettings.corners,
+      patron: totemSettings.patron,
     })
     .from(companies)
     .leftJoin(totemSettings, eq(totemSettings.companyId, companies.id))
@@ -933,6 +941,7 @@ async function armarMenu(companyId: number, locationId: number): Promise<TotemMe
     theme: row.theme ?? "oscuro",
     fontTheme: row.fontTheme ?? "impacto",
     corners: row.corners ?? "redondeado",
+    patron: row.patron ?? "ninguno",
     categories: totemCategories.filter((c) => c.productCount > 0),
     products: visibleProducts,
     combos: totemCombos,

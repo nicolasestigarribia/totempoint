@@ -84,6 +84,7 @@ function CarritoMesaPage() {
       name={menu.name}
       sucursal={menu.locationName}
       logoUrl={menu.logoUrl}
+      patron={menu.patron}
       mesa={menu.mesa}
       lugar={menu.lugar}
       accent={accent}
