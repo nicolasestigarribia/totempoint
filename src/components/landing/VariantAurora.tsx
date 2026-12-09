@@ -649,10 +649,10 @@ export function VariantAurora({
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110"
+                    className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-lg font-semibold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110"
                     style={{ background: ACENTO }}
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-5 w-5" />
                     Solicitar una demo
                   </a>
                   <a
