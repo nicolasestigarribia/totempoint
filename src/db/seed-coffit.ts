@@ -784,8 +784,8 @@ async function main() {
     patron: "ondas" as const,
     heroImageUrl: portada,
     eyebrow: "Café & cocina saludable · Mar del Plata",
-    title: "COFF",
-    titleAccent: "IT",
+    title: "COF",
+    titleAccent: "FIT",
     subtitle:
       "Café de especialidad, tostones, desayunos y almuerzos. Pedí acá y te avisamos cuando esté.",
     ctaLabel: "Pedir",

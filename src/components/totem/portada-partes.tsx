@@ -88,7 +88,7 @@ export function Logo({
 
 export function Title({ data, className = "" }: { data: PortadaDatos; className?: string }) {
   const accent = acentoDe(data) ?? FALLBACK_ACCENT;
-  // Un acento cortito es el final de la misma palabra ("COFF" + "IT" =
+  // Un acento cortito es el final de la misma palabra ("COF" + "FIT" =
   // COFFIT): va pegado en el mismo renglón, no abajo.
   const pegado = !!data.title && (data.titleAccent?.trim().length ?? 0) <= 3;
   return (
