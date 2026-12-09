@@ -114,7 +114,7 @@ export function PortadaCelular({
         </div>
       )}
 
-      {!ondas && <TotemMotas accent={accent} />}
+      <TotemMotas accent={accent} />
 
       <div
         className={
